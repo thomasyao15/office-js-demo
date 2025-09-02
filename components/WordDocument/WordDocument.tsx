@@ -32,6 +32,19 @@ export const WordDocument: React.FC = () => {
   const handleOptimize = async () => {
     startProcessing();
     
+    // Start checklist validation immediately
+    const checklistPromise = (async () => {
+      for (let i = 0; i < REQUIREMENTS.length; i++) {
+        const requirement = REQUIREMENTS[i];
+        
+        await new Promise(resolve => setTimeout(resolve, CHECKLIST_ANIMATION_DELAY));
+        updateChecklistStatus(requirement.id, 'checking');
+        
+        await new Promise(resolve => setTimeout(resolve, CHECKLIST_ANIMATION_DELAY));
+        updateChecklistStatus(requirement.id, requirement.shouldPass ? 'pass' : 'fail');
+      }
+    })();
+    
     // Process each section sequentially
     for (const section of documentSections) {
       setCurrentProcessingSection(section.id);
@@ -50,16 +63,8 @@ export const WordDocument: React.FC = () => {
 
     setCurrentProcessingSection(null);
 
-    // Start checklist validation with delays
-    for (let i = 0; i < REQUIREMENTS.length; i++) {
-      const requirement = REQUIREMENTS[i];
-      
-      await new Promise(resolve => setTimeout(resolve, CHECKLIST_ANIMATION_DELAY));
-      updateChecklistStatus(requirement.id, 'checking');
-      
-      await new Promise(resolve => setTimeout(resolve, CHECKLIST_ANIMATION_DELAY));
-      updateChecklistStatus(requirement.id, requirement.shouldPass ? 'pass' : 'fail');
-    }
+    // Wait for checklist to complete
+    await checklistPromise;
 
     stopProcessing();
   };
