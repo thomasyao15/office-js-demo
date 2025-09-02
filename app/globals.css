@@ -23,4 +23,81 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Word-specific styles */
+.word-app {
+  font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+  background-color: #f3f3f3;
+}
+
+.word-ribbon {
+  min-height: 120px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.word-document-page {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid #d1d5db;
+  font-size: 11pt;
+  line-height: 1.5;
+  font-family: 'Calibri', Arial, sans-serif;
+}
+
+.task-pane {
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-pane-header {
+  background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+}
+
+.document-header h1 {
+  font-family: 'Calibri', Arial, sans-serif;
+  font-weight: 700;
+}
+
+.document-header h2 {
+  font-family: 'Calibri', Arial, sans-serif;
+  font-weight: 400;
+}
+
+/* Ensure proper page dimensions */
+@media screen {
+  .word-document-page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto;
+  }
+}
+
+@media print {
+  .word-document-page {
+    width: 8.5in;
+    height: 11in;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+  }
+  
+  .word-ribbon,
+  .task-pane {
+    display: none;
+  }
+}
+
+/* Animation improvements */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.streaming-text {
+  animation: fadeIn 0.3s ease-in;
 }
