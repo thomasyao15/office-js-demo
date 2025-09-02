@@ -3,6 +3,7 @@
 import { Ribbon } from '@/components/Ribbon/Ribbon';
 import { DocumentPage } from '@/components/Document/DocumentPage';
 import { TaskPane } from '@/components/TaskPane/TaskPane';
+import { BusinessRequirements } from '@/components/BusinessRequirements/BusinessRequirements';
 import { useDocumentState } from '@/hooks/useDocumentState';
 import { documentSections } from '@/utils/documentContent';
 import { REQUIREMENTS, CHECKLIST_ANIMATION_DELAY } from '@/utils/constants';
@@ -86,6 +87,8 @@ export const WordDocument: React.FC = () => {
       />
       
       <div className="flex-1 flex">
+        <BusinessRequirements />
+        
         <div className="flex-1 overflow-auto p-8">
           <DocumentPage
             sectionsOptimized={state.sectionsOptimized}

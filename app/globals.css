@@ -31,6 +31,11 @@ body {
 .word-app {
   font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
   background-color: #f3f3f3;
+  min-height: 100vh;
+}
+
+.word-app .flex-1.overflow-auto {
+  background-color: #f3f3f3;
 }
 
 .word-ribbon {
