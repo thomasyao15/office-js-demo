@@ -5,7 +5,6 @@ export const BusinessRequirements: React.FC = () => {
     <div className="business-requirements bg-slate-50 border-r border-gray-300 w-80 h-full flex flex-col shadow-sm">
       <div className="bg-slate-700 text-white p-4">
         <h2 className="text-lg font-semibold">Business Requirements</h2>
-        <p className="text-sm text-slate-300 mt-1">Project specifications</p>
       </div>
 
       <div className="flex-1 p-4 overflow-y-auto text-sm">
@@ -27,7 +26,7 @@ export const BusinessRequirements: React.FC = () => {
             </h3>
             <ul className="text-slate-600 space-y-1 ml-2">
               <li>• Target: non-technical users</li>
-              <li>• Single button / max 2 clicks</li>
+              <li>• Single button / max a few clicks</li>
               <li>• No user configuration required</li>
             </ul>
           </div>
